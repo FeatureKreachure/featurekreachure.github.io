@@ -1,220 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ethan Vincent</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koda — Software Studio</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0b;
+      --surface: #141416;
+      --border: #23232a;
+      --text: #e4e4e7;
+      --muted: #71717a;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.12);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      opacity: 0.03;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .hero {
+      max-width: 540px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      border-radius: 100px;
+      margin-bottom: 1.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+    }
+
+    .products {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      text-align: left;
+      min-width: 200px;
+      transition: border-color 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: var(--accent);
+    }
+
+    .product-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .product-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-top: 0.6rem;
+    }
+
+    footer {
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
+  <div class="grain"></div>
 
-        <header>
-            <h1>Ethan Vincent</h1>
-            <p class="tagline">I build AI-powered automation systems that replace manual workflows at scale.</p>
-            <div class="links">
-                <a href="https://github.com/FeatureKreachure" target="_blank">GitHub</a>
-                <a href="https://linkedin.com/in/ethan-vincent-039889202" target="_blank">LinkedIn</a>
-                <a href="mailto:evvinnie@gmail.com">Email</a>
-            </div>
-        </header>
+  <header>
+    <div class="logo">koda<span>.</span></div>
+  </header>
 
-        <section class="intro">
-            <p>I sit between engineering and product. I scope systems, build them, and keep them running in production. Most of my work involves Python, LLMs, and connecting APIs into pipelines that actually hold up under real usage. Below are three systems I've built and shipped.</p>
-        </section>
-
-        <!-- PROJECT 1: GOOGLE MAPS SCRAPER -->
-        <section class="project">
-            <div class="project-header">
-                <h2>Google Maps Scraper</h2>
-                <span class="tag">Open Source</span>
-                <span class="tag">Playwright</span>
-                <span class="tag">Python</span>
-            </div>
-
-            <div class="project-meta">
-                <span>Digital Rainmaker (2024-2025)</span>
-                <span class="separator"></span>
-                <span><a href="https://github.com/FeatureKreachure/google-maps-scraper" target="_blank">View on GitHub</a></span>
-            </div>
-
-            <h3>Problem</h3>
-            <p>The agency had someone employed full-time to manually search Google Maps for local businesses and copy details into spreadsheets for prospecting. When we moved to APIs to speed things up, costs hit over $1,000/month.</p>
-
-            <h3>What I built</h3>
-            <p>A parallel scraper that runs locally and does the entire job for free. Takes a list of search queries (e.g. "Electrician, New York"), runs them concurrently against Google Maps using Playwright, scrolls through results, visits each business page, and extracts structured data into clean CSV.</p>
-
-            <div class="diagram">
-                <pre>
-queries.txt                Output
-    |                        ^
-    v                        |
-[Scrape Maps] --> [Export URLs] --> [Pull Places] --> [Build CSV]
-    |                                    |
-    |  Playwright + async               |  Visit each business
-    |  Scroll & capture HTML            |  Extract structured data
-    |  6 concurrent queries             |  Retry on failure
-    |  Anti-detection                   |  Log failures separately
-                </pre>
-            </div>
-
-            <p>Handles anti-detection (user-agent rotation, randomized delays between actions, configurable retries), saves intermediate HTML to disk so you can re-process without re-scraping, and tracks failures separately for retry. Fully async with configurable concurrency.</p>
-
-            <h3>Data extracted per business</h3>
-            <p>Name, rating, review count, category, website, domain, phone, full address, city, state, Google Maps URL.</p>
-
-            <h3>Results</h3>
-            <ul class="results">
-                <li>Eliminated $1,000+/month in API costs</li>
-                <li>Replaced a full-time manual prospecting role</li>
-                <li>Processes thousands of businesses per run across parallel queries</li>
-                <li>Zero ongoing cost - runs locally</li>
-                <li>Used for all agency prospecting across multiple verticals</li>
-            </ul>
-
-            <div class="stack">
-                <strong>Stack:</strong> Python, Playwright (async), BeautifulSoup, asyncio
-            </div>
-        </section>
-
-        <!-- PROJECT 2: RECRUITING PIPELINE -->
-        <section class="project">
-            <div class="project-header">
-                <h2>AI Recruiting Pipeline</h2>
-                <span class="tag">Production</span>
-                <span class="tag">LLM</span>
-                <span class="tag">Python</span>
-            </div>
-
-            <div class="project-meta">
-                <span>Podding (2025-present)</span>
-            </div>
-
-            <h3>Problem</h3>
-            <p>A solo recruiter was doing everything by hand - sourcing candidates, reading profiles, writing personalized outreach emails, managing campaigns, monitoring responses. Each new role took weeks before the first email went out.</p>
-
-            <h3>What I built</h3>
-            <p>The entire technical backend for the operation. One system that handles the full cycle from job description to qualified candidate conversations. Nine stages, each a Python module feeding into a shared database. Candidates enter at sourcing and move through enrichment, scoring, outreach, and response handling without manual intervention.</p>
-
-            <div class="diagram">
-                <pre>
-Job Brief
-    |
-    v
-[Source] --> [Enrich] --> [Score] --> [Generate Emails] --> [Deploy]
-    |           |            |              |                  |
-    |  Talent   | LLM        | Multi-model  | LLM writes      | Domain
-    |  DBs,     | extracts   | consensus    | personalized     | reputation
-    |  LinkedIn | structured | classifier   | sequences,       | routing,
-    |  Dedup,   | data from  | (4 LLMs,     | 9 quality        | campaign
-    |  filters  | profiles   | tiered)      | checks           | mgmt
-    |                                                          |
-    v                                                          v
-[LinkedIn Outreach] <-------- [Shared Database] -------> [Response Handling]
-    |                              |                          |
-    | Custom-built,                | Full audit               | AI classifies
-    | AI-generated notes,          | logging                  | intent, builds
-    | rate-limited,                |                          | context brief,
-    | GCP Cloud Run                v                          | routes to
-    |                        [Dashboards]                     | recruiter
-    |                         Real-time
-    |                         monitoring,
-    |                         daily alerts
-                </pre>
-            </div>
-
-            <p>The AI runs through the whole thing. At enrichment, an LLM extracts structured data (skills, experience, specializations) from scraped profiles. At scoring, a tiered multi-model classifier evaluates candidates - two LLMs in parallel, a third for tiebreaking, a fourth for arbitration. At email generation, the LLM writes personalized 3-step sequences grounded in the enrichment data, and every email passes through 9 automated quality checks before it's saved.</p>
-
-            <p>I also built a custom LinkedIn outreach layer from scratch (replaced $200-400/month per seat tools), a multi-channel response monitoring system that catches replies across email, LinkedIn, and WhatsApp, and a reporting layer with automated daily alerts and a real-time dashboard.</p>
-
-            <h3>Results</h3>
-            <ul class="results">
-                <li>14,500+ candidates processed across multiple roles</li>
-                <li>28,000+ personalized emails sent</li>
-                <li>200-400 email sequences generated per role per hour (vs 2-4/hr manually)</li>
-                <li>3,600+ candidates scored in a single batch, 99.1% success rate</li>
-                <li>4-6% reply rate on targeted outreach</li>
-                <li>~95% cost reduction on LinkedIn outreach vs paid tools</li>
-                <li>New role goes from brief to live outreach in days instead of weeks</li>
-            </ul>
-
-            <div class="stack">
-                <strong>Stack:</strong> Python, PostgreSQL, Claude/GPT/DeepSeek, Apify, Instantly, Unipile, GCP Cloud Run, Next.js (dashboards)
-            </div>
-        </section>
-
-        <!-- PROJECT 3: RELATIONSHIP INTELLIGENCE -->
-        <section class="project">
-            <div class="project-header">
-                <h2>Relationship Intelligence Platform</h2>
-                <span class="tag">Production</span>
-                <span class="tag">LLM</span>
-                <span class="tag">Multi-channel</span>
-            </div>
-
-            <div class="project-meta">
-                <span>Podding (2025-present)</span>
-            </div>
-
-            <h3>Problem</h3>
-            <p>Executives and professionals managing large networks have no structured way to maintain relationships. They forget context, miss follow-up windows, walk into meetings cold. The information exists across email, calendar, transcripts, LinkedIn, and messaging apps - but nobody has time to pull it together.</p>
-
-            <h3>What I built</h3>
-            <p>A platform that aggregates relationship signals from across a client's communication channels and uses AI to turn that into structured intelligence and actionable recommendations.</p>
-
-            <div class="diagram">
-                <pre>
-[Calendar] [Email] [Transcripts] [LinkedIn] [Messaging]
-    |         |         |             |           |
-    v         v         v             v           v
-              [Data Aggregation Layer]
-                        |
-                        v
-              [AI Processing Layer]
-              - Meeting importance scoring (deterministic)
-              - Attendee research
-              - Intelligence extraction
-              - Brief generation (LLM)
-              - Activity planning
-                        |
-                        v
-              [18+ Operational Workflows]
-              - Pre-meeting briefs
-              - Contact intelligence
-              - Relationship surfacing
-              - Re-engagement recommendations
-              - Enrichment
-              - Introductions
-              - Reminders
-              - Calendar curation
-                </pre>
-            </div>
-
-            <p>The core loop: sync with the client's calendar, score meetings by importance using a deterministic algorithm, research attendees, then generate structured briefs with seven sections. The generation pipeline is four stages and only the last one uses an LLM - the rest is deterministic, keeping costs predictable.</p>
-
-            <p>Beyond briefs, the platform extracts structured signals from transcripts, emails, and notes, surfaces relationships that need attention, and recommends actions. 18+ integrated workflows running against a shared data layer.</p>
-
-            <h3>Results</h3>
-            <ul class="results">
-                <li>5 clients onboarded and managed</li>
-                <li>~5 automated briefs per day per client</li>
-                <li>$0.08 per brief, ~$12/month per client at scale</li>
-                <li>18+ operational workflows, fully integrated</li>
-                <li>Connected across calendar, email, transcripts, LinkedIn, and messaging</li>
-            </ul>
-
-            <div class="stack">
-                <strong>Stack:</strong> Python, PostgreSQL, Claude, Nylas (calendar/email), Fireflies (transcripts), Apify (LinkedIn)
-            </div>
-        </section>
-
-        <footer>
-            <p>Ethan Vincent &middot; South Africa (SAST / UTC+2) &middot; <a href="mailto:evvinnie@gmail.com">evvinnie@gmail.com</a></p>
-        </footer>
-
+  <main>
+    <div class="hero">
+      <div class="badge">Software Studio</div>
+      <h1>Tools that solve real problems.</h1>
+      <p class="subtitle">
+        We build focused, useful software. Small tools, done right.
+      </p>
+      <div class="products">
+        <div class="product-card">
+          <div class="product-name">MatchDraft</div>
+          <div class="product-desc">AI-powered CV tailoring for job seekers.</div>
+          <div class="product-tag">Coming soon</div>
+        </div>
+      </div>
     </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Koda. All rights reserved.</p>
+  </footer>
 </body>
 </html>
