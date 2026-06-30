@@ -1,0 +1,239 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #e0e0e0;
+    background: #0d1117;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 60px 24px 40px;
+}
+
+/* Header */
+header {
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #f0f0f0;
+    margin-bottom: 8px;
+}
+
+.tagline {
+    font-size: 1.05rem;
+    color: #8b949e;
+    margin-bottom: 16px;
+}
+
+.links {
+    display: flex;
+    gap: 20px;
+}
+
+.links a {
+    color: #58a6ff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+/* Intro */
+.intro {
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #21262d;
+}
+
+.intro p {
+    color: #8b949e;
+    font-size: 0.95rem;
+}
+
+/* Projects */
+.project {
+    margin-bottom: 56px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid #21262d;
+}
+
+.project:last-of-type {
+    border-bottom: none;
+}
+
+.project-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.project-header h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #f0f0f0;
+}
+
+.tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #1c2633;
+    color: #58a6ff;
+    border: 1px solid #1f3a5f;
+}
+
+.project-meta {
+    font-size: 0.85rem;
+    color: #8b949e;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.project-meta a {
+    color: #58a6ff;
+    text-decoration: none;
+}
+
+.project-meta a:hover {
+    text-decoration: underline;
+}
+
+.separator::before {
+    content: "\00b7";
+}
+
+.project h3 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8b949e;
+    margin-top: 24px;
+    margin-bottom: 8px;
+}
+
+.project p {
+    color: #c9d1d9;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+/* Diagram */
+.diagram {
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 16px 0;
+    overflow-x: auto;
+}
+
+.diagram pre {
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 0.78rem;
+    color: #8b949e;
+    line-height: 1.5;
+    white-space: pre;
+}
+
+/* Results */
+.results {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 16px;
+}
+
+.results li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 6px;
+    color: #c9d1d9;
+    font-size: 0.95rem;
+}
+
+.results li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3fb950;
+}
+
+/* Stack */
+.stack {
+    font-size: 0.85rem;
+    color: #8b949e;
+    margin-top: 12px;
+}
+
+.stack strong {
+    color: #c9d1d9;
+}
+
+/* Footer */
+footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid #21262d;
+}
+
+footer p {
+    font-size: 0.85rem;
+    color: #484f58;
+}
+
+footer a {
+    color: #484f58;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #58a6ff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container {
+        padding: 40px 16px 32px;
+    }
+
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    .project-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .diagram pre {
+        font-size: 0.68rem;
+    }
+
+    .project-header {
+        gap: 6px;
+    }
+}
